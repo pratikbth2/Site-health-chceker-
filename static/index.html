@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Check a website's status, response time, SSL certificate, redirects, page size and basic SEO." />
+  <title>Website Health Checker</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Website Health Checker</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="check-form" class="search" autocomplete="off" novalidate>
+      <label for="url-input" class="sr-only">Website URL</label>
+      <input id="url-input" name="url" type="text" inputmode="url" placeholder="Enter a URL, e.g. example.com" required />
+      <button id="check-btn" type="submit">Check Health</button>
+    </form>
+    <div class="options">
+      <label class="option">
+        <input id="check-links" type="checkbox" form="check-form" />
+        Check broken links (404) <span class="option-hint">up to 10 links, slower</span>
+      </label>
+      <label class="option" id="pagespeed-option">
+        <input id="check-pagespeed" type="checkbox" form="check-form" />
+        Google PageSpeed score <span class="option-hint" id="pagespeed-hint">takes 10&ndash;30 s</span>
+      </label>
+    </div>
+
+    <div id="loading" class="loading" role="status" hidden>
+      Checking <strong id="loading-url"></strong>&hellip; this can take up to 30 seconds with the extra options.
+    </div>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <strong id="error-title"></strong>
+      <span id="error-text"></span>
+    </div>
+
+    <section id="report" class="report" hidden aria-live="polite">
+      <div class="score-panel">
+        <div class="score"><span id="score-value"></span><span class="score-max">/100</span></div>
+        <div class="score-info">
+          <a id="report-url" class="report-url" target="_blank" rel="noopener noreferrer"></a>
+          <p id="score-note" class="score-note"></p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <header><h2>Status</h2><span class="pts" id="pts-availability"></span></header>
+          <p class="card-value" id="status-value"></p>
+          <p class="card-detail" id="status-detail"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>Response Time</h2><span class="pts" id="pts-response_time"></span></header>
+          <p class="card-value" id="time-value"></p>
+          <p class="card-detail" id="time-detail"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>SSL</h2><span class="pts" id="pts-ssl"></span></header>
+          <p class="card-value" id="ssl-value"></p>
+          <p class="card-detail" id="ssl-detail"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>Redirects</h2></header>
+          <p class="card-value" id="redirect-value"></p>
+          <p class="card-detail" id="redirect-detail"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>Page Size</h2><span class="pts" id="pts-page_size"></span></header>
+          <p class="card-value" id="size-value"></p>
+          <p class="card-detail" id="size-detail"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>Basic SEO</h2><span class="pts" id="pts-seo"></span></header>
+          <ul class="seo-list" id="seo-list"></ul>
+        </article>
+
+        <article class="card card-wide" id="pagespeed-card" hidden>
+          <header><h2>PageSpeed (mobile)</h2><span class="pts">Google Lighthouse</span></header>
+          <p class="card-value" id="pagespeed-value"></p>
+          <p class="card-detail" id="pagespeed-detail"></p>
+          <dl class="metrics" id="pagespeed-metrics"></dl>
+        </article>
+
+        <article class="card card-wide" id="links-card" hidden>
+          <header><h2>Broken Links</h2></header>
+          <p class="card-value" id="links-value"></p>
+          <p class="card-detail" id="links-detail"></p>
+          <ul class="links-list" id="links-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="history" class="history" hidden>
+      <h2>Recent checks</h2>
+      <table>
+        <thead><tr><th>Score</th><th>URL</th><th>Status</th><th>Checked</th></tr></thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

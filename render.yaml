@@ -1,0 +1,16 @@
+# Render Blueprint: one free web service serving the API and the frontend.
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: website-health-checker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PAGESPEED_API_KEY
+        sync: false # optional; Render asks for the value when you create the Blueprint
+      - key: DATABASE_URL
+        sync: false # optional; e.g. a free Neon Postgres URL. Without it, SQLite is used (wiped on each deploy)
